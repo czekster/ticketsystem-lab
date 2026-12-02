@@ -3,10 +3,6 @@
 A small PHP help-desk application, used in Tutorial 10 for security testing.
 **It contains deliberate vulnerabilities. Run it locally or in Codespaces only; never expose it to the internet.**
 
-## Run with Codespaces
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/czekster/ticketsystem-lab)
-
 ## Run with Docker Desktop
 
 ```
@@ -22,7 +18,7 @@ Stop: `docker compose down` · Reset the database: `docker compose down -v`
 
 ## Run in GitHub Codespaces
 
-Code → Codespaces → Create codespace. The containers start automatically;
+Code → Codespaces → Create codespace. The containers start automatically (first build 2–3 min);
 open port **8080** (or **8081**) from the **Ports** tab.
 
 ## Layout
@@ -30,7 +26,7 @@ open port **8080** (or **8081**) from the **Ports** tab.
 ```
 src/          PHP application (mounted into the web container, edits are live)
 db/init.sql   database schema + sample data (loaded on first start)
-Dockerfile    php:8.3-apache + pdo_mysql
+web/Dockerfile  php:8.3-apache + pdo_mysql
 docker-compose.yml
-.devcontainer/devcontainer.json
+.devcontainer/   Codespaces config (starts the stack automatically)
 ```

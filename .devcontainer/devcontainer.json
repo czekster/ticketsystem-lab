@@ -10,8 +10,7 @@
   "shutdownAction": "stopCompose",
   "forwardPorts": [
     8080,
-    8081,
-    "zap-ui:8080"
+    8081
   ],
   "portsAttributes": {
     "8080": {
@@ -20,9 +19,6 @@
     },
     "8081": {
       "label": "phpMyAdmin"
-    },
-    "zap-ui:8080": {
-      "label": "ZAP GUI (add /zap/ to the URL)"
     }
   },
   "postStartCommand": "git config --global --add safe.directory /workspace",

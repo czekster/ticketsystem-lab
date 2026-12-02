@@ -23,6 +23,16 @@ Stop: `docker compose down` · Reset the database: `docker compose down -v`
 Code → Codespaces → Create codespace. The containers start automatically (first build 2–3 min);
 open port **8080** (or **8081**) from the **Ports** tab.
 
+## Security scanning with ZAP (Docker Desktop)
+
+ZAP runs as extra containers next to the lab; it reaches the app as `http://web`.
+
+```
+docker compose --profile zap run --rm zap-baseline   # passive scan  -> zap/report.html
+docker compose --profile zap run --rm zap-full       # active scan   -> zap/full-report.html
+docker compose --profile zap up -d zap-gui           # ZAP GUI at http://localhost:8090/zap/
+```
+
 ## Layout
 
 ```

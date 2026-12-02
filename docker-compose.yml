@@ -45,5 +45,40 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # -- ZAP (only runs when asked for with --profile) ---------------------------
+  # Passive scan, writes zap/report.html:
+  #   docker compose --profile zap run --rm zap-baseline
+  zap-baseline:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    command: zap-baseline.py -t http://web -r report.html -I
+    volumes:
+      - ./zap:/zap/wrk:rw
+    depends_on:
+      - web
+
+  # Active scan (slower, sends attacks), writes zap/full-report.html:
+  #   docker compose --profile zap run --rm zap-full
+  zap-full:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    command: zap-full-scan.py -t http://web -r full-report.html -I
+    volumes:
+      - ./zap:/zap/wrk:rw
+    depends_on:
+      - web
+
+  # ZAP desktop in the browser at http://localhost:8090/zap/
+  #   docker compose --profile zap up -d zap-gui
+  # inside it, scan http://web (not localhost)
+  zap-gui:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    command: zap-webswing.sh
+    ports:
+      - "127.0.0.1:8090:8080"
+    depends_on:
+      - web
+
 volumes:
   dbdata:

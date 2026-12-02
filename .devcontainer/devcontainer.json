@@ -1,19 +1,46 @@
 {
   "name": "CS3SP ticket system (Apache + PHP + MariaDB)",
-  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.codespaces.yml"],
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "docker-compose.codespaces.yml"
+  ],
   "service": "web",
   "workspaceFolder": "/workspace",
   "overrideCommand": false,
   "shutdownAction": "stopCompose",
-  "forwardPorts": [8080, 8081],
+  "forwardPorts": [
+    8080,
+    8081,
+    8090
+  ],
   "portsAttributes": {
-    "8080": { "label": "Ticket system", "onAutoForward": "notify" },
-    "8081": { "label": "phpMyAdmin" }
+    "8080": {
+      "label": "Ticket system",
+      "onAutoForward": "notify"
+    },
+    "8081": {
+      "label": "phpMyAdmin"
+    },
+    "8090": {
+      "label": "ZAP GUI (add /zap/ to the URL)"
+    }
   },
   "postStartCommand": "git config --global --add safe.directory /workspace",
-  "hostRequirements": { "cpus": 2 },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
   "customizations": {
-    "vscode": { "extensions": ["bmewburn.vscode-intelephense-client"] },
-    "codespaces": { "openFiles": ["README.md", "src/view.php"] }
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "README.md",
+        "src/view.php"
+      ]
+    }
   }
 }

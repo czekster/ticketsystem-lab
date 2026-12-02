@@ -11,7 +11,7 @@
   "forwardPorts": [
     8080,
     8081,
-    8090
+    "zap-ui:8080"
   ],
   "portsAttributes": {
     "8080": {
@@ -21,7 +21,7 @@
     "8081": {
       "label": "phpMyAdmin"
     },
-    "8090": {
+    "zap-ui:8080": {
       "label": "ZAP GUI (add /zap/ to the URL)"
     }
   },

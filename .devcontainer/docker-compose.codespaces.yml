@@ -17,7 +17,7 @@ services:
       - web
     restart: "no"
 
-  # 2. ZAP GUI in the browser: Ports tab -> 8090 -> add /zap/ to the URL
+  # 2. ZAP GUI in the browser: Ports tab -> "ZAP GUI" -> add /zap/ to the URL
   zap-ui:
     image: ghcr.io/zaproxy/zaproxy:stable
     command: zap-webswing.sh

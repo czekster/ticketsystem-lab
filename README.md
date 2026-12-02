@@ -3,10 +3,6 @@
 A small PHP help-desk application, used in Tutorial 10 for security testing.
 **It contains deliberate vulnerabilities. Run it locally or in Codespaces only; never expose it to the internet.**
 
-## Run with Codespaces
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/czekster/ticketsystem-lab)
-
 ## Run with Docker Desktop
 
 ```

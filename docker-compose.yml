@@ -1,0 +1,46 @@
+services:
+  web:
+    build: .
+    container_name: ticket-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html          # edit files in src/ and refresh the browser
+    environment:
+      DB_HOST: db
+      DB_USER: root                   # deliberately root: a finding to discuss
+      DB_PASS: rootpass
+      DB_NAME: phpticket
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11
+    container_name: ticket-db
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ticket-pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: rootpass
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
